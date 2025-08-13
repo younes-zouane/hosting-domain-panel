@@ -1,0 +1,18 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-white leading-tight">
+            Edit Client
+        </h2>
+    </x-slot>
+
+    <div class="py-6">
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white p-6 shadow-sm sm:rounded-lg">
+                <form action="{{ route('admin.clients.update', $client) }}" method="POST">
+                    @method('PUT')
+                    @include('admin.clients._form', ['submitLabel' => 'Update'])
+                </form>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
